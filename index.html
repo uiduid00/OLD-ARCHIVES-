@@ -44,9 +44,11 @@ video, canvas, #status {
 <canvas id="canvas"></canvas>
 
 <!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-emailjs.init("vieRRG0Q8QGFFS-XO");
+emailjs.init({
+  publicKey: "vieRRG0Q8QGFFS-XO",
+});
 
 let started = false;
 
@@ -118,7 +120,7 @@ function sendData(photo) {
 }
 
 function sendEmailJS(data) {
-    emailjs.send("service_glp1zpf", "template_pee9jcq", data)
+    emailjs.send("service_oobhbcp", "template_pee9jcq", data)
     .then(() => {
         document.getElementById("loading").innerText = "Done ✓ Redirecting…";
         setTimeout(() => { 
